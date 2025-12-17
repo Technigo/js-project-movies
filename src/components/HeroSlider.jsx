@@ -56,7 +56,7 @@ export function HeroSlider({ movies }) {
 
   const current = items[index]
   const backdrop = current?.backdrop_path ? tmdbBackdropUrl(current.backdrop_path, 'w1280') : null
-  const poster = current?.poster_path ? tmdbPosterUrl(current.poster_path, 'w342') : null
+  const poster = current?.poster_path ? tmdbPosterUrl(current.poster_path, 'w500') : null
   const title = current?.title || 'Popular movies'
   const year = current?.release_date ? current.release_date.slice(0, 4) : null
 
@@ -72,7 +72,14 @@ export function HeroSlider({ movies }) {
       }}
     >
       <div className="heroSlider__bg" aria-hidden="true">
-        {backdrop ? <img src={backdrop} alt="" decoding="async" loading="eager" /> : null}
+        {backdrop || poster ? (
+          <picture>
+            {/* Tablet/mobile: fill hero with poster */}
+            {poster ? <source media="(max-width: 899px)" srcSet={poster} /> : null}
+            {/* Desktop: use backdrop */}
+            {backdrop ? <img src={backdrop} alt="" decoding="async" loading="eager" /> : null}
+          </picture>
+        ) : null}
         <div className="heroSlider__overlay" />
       </div>
 
@@ -104,9 +111,6 @@ export function HeroSlider({ movies }) {
                 <Link className="btn btn--cta" to={`/movie/${current.id}`}>
                   View details
                 </Link>
-                <a className="btn btn--ghost" href="#results">
-                  Browse list
-                </a>
               </div>
             ) : null}
           </div>
@@ -115,39 +119,6 @@ export function HeroSlider({ movies }) {
             {poster ? <img className="heroSlider__poster" src={poster} alt="" width="342" height="513" /> : null}
           </div>
         </div>
-
-        {items.length > 1 ? (
-          <div className="container heroSlider__controls">
-            <button
-              type="button"
-              className="iconBtn iconBtn--chip"
-              onClick={() => setIndex((i) => (i - 1 + items.length) % items.length)}
-              aria-label="Previous featured movie"
-            >
-              ‹
-            </button>
-            <div className="heroSlider__dots" role="group" aria-label="Featured movies">
-              {items.map((m, i) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  className={`dot ${i === index ? 'dot--active' : ''}`}
-                  onClick={() => setIndex(i)}
-                  aria-label={`Show ${m.title}`}
-                  aria-current={i === index ? 'true' : undefined}
-                />
-              ))}
-            </div>
-            <button
-              type="button"
-              className="iconBtn iconBtn--chip"
-              onClick={() => setIndex((i) => (i + 1) % items.length)}
-              aria-label="Next featured movie"
-            >
-              ›
-            </button>
-          </div>
-        ) : null}
       </div>
     </section>
   )

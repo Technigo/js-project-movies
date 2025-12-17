@@ -152,11 +152,6 @@ img {
   justify-self: center;
 }
 
-.nav {
-  display: none;
-  gap: 10px;
-}
-
 .iconBtn {
   width: 44px;
   height: 44px;
@@ -204,19 +199,6 @@ img {
 
 .brand__textAccent {
   color: var(--accent);
-}
-
-.nav__link {
-  text-decoration: none;
-  padding: 10px 12px;
-  border-radius: 12px;
-  color: var(--muted);
-}
-
-.nav__link:hover,
-.nav__link:focus-visible {
-  color: var(--text);
-  background: rgba(98, 117, 246, 0.10);
 }
 
 .main {
@@ -294,10 +276,6 @@ img {
   outline-offset: 3px;
 }
 
-.header__cta {
-  display: none;
-}
-
 .searchDock {
   display: grid;
   grid-template-columns: auto 0fr 0fr;
@@ -347,18 +325,20 @@ img {
 
 .searchDock .searchDock__input {
   border-radius: 999px;
-  min-height: 40px;
-  padding: 10px 12px;
+  min-height: 36px;
+  padding: 8px 10px;
 }
 
 .searchDock .iconBtn {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
 }
 
 .searchDock .btn {
-  min-height: 40px;
-  padding: 10px 12px;
+  min-height: 25px;
+  padding: 6px 7px;
+  font-size: 0.64rem;
+  border-radius: 10px;
 }
 
 .drawer {
@@ -453,6 +433,19 @@ img {
   background:
     radial-gradient(800px 520px at 15% 25%, rgba(255, 255, 255, 0.85), transparent 62%),
     linear-gradient(180deg, rgba(245, 246, 250, 0.55), rgba(245, 246, 250, 0.92) 82%, var(--bg) 100%);
+}
+
+/* Tablet/mobile: fill hero with the poster at full opacity */
+@media (max-width: 899px) {
+  .heroSlider__bg img {
+    opacity: 1;
+  }
+
+  .heroSlider__overlay {
+    background:
+      radial-gradient(700px 520px at 20% 15%, rgba(255, 255, 255, 0.35), transparent 62%),
+      linear-gradient(180deg, rgba(245, 246, 250, 0.18), rgba(245, 246, 250, 0.72) 70%, var(--bg) 100%);
+  }
 }
 
 .heroSlider__content {
@@ -576,16 +569,6 @@ img {
 }
 
 @media (min-width: 900px) {
-  .nav {
-    display: flex;
-  }
-
-  .header__cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
   .header__menuBtn {
     display: none;
   }
