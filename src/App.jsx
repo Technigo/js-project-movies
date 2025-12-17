@@ -1,5 +1,14 @@
+import Home from './pages/Home'
+import { Routes, Route } from 'react-router-dom';
+
 export const App = () => {
   return (
-    <h1>Movies</h1>
+    <>
+      <Home />
+    </>
+    /* <Routes>  
+      <Route path="/" element={<Home />}/> 
+      <Route path="/movie/:id" element={<MovieDetail />} /> 
+     </Routes> */
   )
-}
+};
