@@ -6,7 +6,7 @@
 
 ## 🔗 Demo
 
-Check it out here: [usePopcorn on Netlify](https://your-project-url.netlify.app/)
+Check it out here: [usePopcorn on Netlify](https://usepopcornwithmovie.netlify.app/)
 
 ---
 
@@ -47,6 +47,7 @@ Check it out here: [usePopcorn on Netlify](https://your-project-url.netlify.app/
 1. **Home Page**: Displays a responsive grid of movie cards fetched from TMDB API. Users can sort movies by category (Popular, Top Rated, Upcoming, Now Playing) using a dropdown selector.
 
 2. **Movie Grid**: Movies are displayed in a grid layout that adapts to screen size:
+
    - 4 columns on desktop
    - 3 columns on tablet
    - 2 columns on mobile
@@ -54,11 +55,13 @@ Check it out here: [usePopcorn on Netlify](https://your-project-url.netlify.app/
 3. **Pagination**: Navigate through multiple pages of results with numbered buttons and previous/next controls. The current page is highlighted, and ellipsis (...) shows when there are many pages.
 
 4. **Movie Cards**: Each card displays the movie poster with hover animations including:
+
    - Lift and scale effect
    - Gradient overlays
    - Golden glow shadow
 
 5. **Movie Details Page**: Clicking a movie card navigates to a detailed view showing:
+
    - Large movie poster
    - Movie title
    - Rating with star icon
