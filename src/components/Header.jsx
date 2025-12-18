@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { device } from "../styles/Responsive";
 
 const HeaderContainer = styled.header`
@@ -61,19 +61,23 @@ const Title = styled.h1`
 `;
 
 const Spacer = styled.div`
-  width: 140px;
+  width: ${(props) => (props.showBack ? "140px" : "0")};
+  transition: width 0.3s ease;
 
   @media ${device.mobile} {
-    width: 120px;
+    width: ${(props) => (props.showBack ? "120px" : "0")};
   }
 `;
 
 export function Header() {
+  const location = useLocation();
+  const showBack = location.pathname !== "/";
+
   return (
     <HeaderContainer>
-      <BackLink to="/">← Back</BackLink>
+      {showBack && <BackLink to="/">← Back</BackLink>}
       <Title>🍿usePopcorn</Title>
-      <Spacer />
+      <Spacer showBack={showBack} />
     </HeaderContainer>
   );
 }
