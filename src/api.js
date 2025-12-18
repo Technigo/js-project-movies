@@ -8,7 +8,6 @@ export const READY_URL = `https://api.themoviedb.org/3/movie/popular?api_key=6dc
 export const getMovieDetailsUrl = (id) =>
   `${BASE_URL}/movie/${id}?api_key=${API_KEY}&language=en-US`;
 
-// Функция для получения фильмов с сортировкой и страницей
 export const getMoviesUrl = (sortType = "popular", page = 1) => {
   return `${BASE_URL}/movie/${sortType}?api_key=${API_KEY}&language=en-US&page=${page}`;
 };

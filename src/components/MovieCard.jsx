@@ -177,7 +177,7 @@ export function MovieCard({
               fontSize: "1.2rem",
             }}
           >
-            Постер фильма
+            Movie Poster
           </div>
         )}
       </MoviePoster>

@@ -223,7 +223,6 @@ export default function HomePage() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
-  // Загрузка фильмов
   useEffect(() => {
     async function fetchMovies() {
       try {
@@ -245,7 +244,6 @@ export default function HomePage() {
     fetchMovies();
   }, [sortType, page]);
 
-  // Сброс страницы при смене сортировки
   useEffect(() => {
     setPage(1);
   }, [sortType]);
