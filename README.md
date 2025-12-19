@@ -8,18 +8,18 @@ A simple “movie poster wall” app. It shows a grid of popular movie posters, 
 - **Open movie details**: click a poster to see more info and a backdrop image.
 - **Use it on mobile**: the layout adapts to small screens (down to ~375px wide).
 
-## How we built it (in plain English)
+How I built it
 
-- **We created the app “shell”**: the basic page the browser loads.
-- **We added the UI framework**: React is what renders the pages and updates the screen.
-- **We added fast development tools**: Vite helps the app refresh instantly while you work.
-- **We added navigation**: clicking a poster takes you to a detail page (like a mini website inside the app).
-- **We connected to the movie database (TMDB)**:
+Created the app “shell”: the basic page the browser loads.
+Added the UI framework: React is what renders the pages and updates the screen.
+Added fast development tools: Vite helps the app refresh instantly while you work.
+Added navigation: clicking a poster takes you to a detail page (like a mini website inside the app).
+Connected to the movie database (TMDB):
   - The app asks TMDB for popular movies and for details about one movie.
-  - We store the TMDB access token in a local environment file so it isn’t hard-coded into the app.
-- **We fixed poster + backdrop images**: TMDB images need a specific URL format, so we built the correct image URLs.
-- **We styled the poster wall**: spacing and layout were tuned to match a “tight poster grid” look and work on mobile.
-- **We debugged and cleaned up**: fixed missing imports, routing setup, and ensured the main stylesheet loads.
+  - I store the TMDB access token in a local environment file so it isn’t hard-coded into the app.
+
+Styled the poster wall: spacing and layout were tuned to work on mobile.
+Debugged and cleaned up: fixed missing imports, routing setup, and ensured the main stylesheet loads as the images were not forming a proper grid
 
 ## Setup (first time only)
 
