@@ -139,16 +139,12 @@ body {
   overflow: hidden;
   background: #141824;
   box-shadow: 0 4px 12px rgba(0,0,0,.4);
-  transition: transform 150ms ease, box-shadow 150ms ease;
+  /* no hover animation on tiles */
+  transition: none;
   box-sizing: border-box;
 }
 
-.movieCard:hover,
-.movieCard:focus-within {
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 8px 24px rgba(0,0,0,.6);
-  z-index: 1;
-}
+/* Hover effect removed (keep focus outline on the link itself via .posterLink:focus) */
 
 .posterLink {
   display: block;
