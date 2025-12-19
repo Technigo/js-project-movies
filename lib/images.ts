@@ -1,4 +1,4 @@
-// lib/images.ts
+
 const TMDB_IMAGE_BASE_URL = "https://image.tmdb.org/t/p";
 
 export function posterUrl(path: string | null, width: number = 500): string {

@@ -1,4 +1,4 @@
-// lib/tmdb.ts
+
 import { tmdbFetch } from "../src/lib/tmdbClient";
 
 export type MovieSummary = {
