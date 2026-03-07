@@ -8,25 +8,19 @@ function getAuthHeaders() {
   }
 }
 
-function getApiKeyParam() {
-  const apiKey = import.meta.env.VITE_TMDB_API_KEY
-  return apiKey ? `api_key=${encodeURIComponent(apiKey)}` : ''
-}
-
 async function tmdbFetch(path, { params = {} } = {}) {
   const url = new URL(`${TMDB_BASE_URL}${path}`)
 
   // Prefer Bearer token auth; fall back to api_key query param if present.
-  const apiKeyParam = getApiKeyParam()
+  const apiKey = import.meta.env.VITE_TMDB_API_KEY
   const authHeaders = getAuthHeaders()
 
-  if (!apiKeyParam && !authHeaders.Authorization) {
+  if (!apiKey && !authHeaders.Authorization) {
     throw new Error('Missing TMDB credentials. Set VITE_TMDB_READ_TOKEN or VITE_TMDB_API_KEY in your env.')
   }
 
-  if (apiKeyParam) {
-    const [k, v] = apiKeyParam.split('=')
-    url.searchParams.set(k, v)
+  if (apiKey) {
+    url.searchParams.set('api_key', apiKey)
   }
 
   Object.entries(params).forEach(([k, v]) => {
