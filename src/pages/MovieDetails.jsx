@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 
 import { getMovieDetails, getPosterUrl } from '../api/tmdb'
 import './MovieDetails.css'
@@ -38,58 +38,80 @@ export default function MovieDetails() {
     }
   }, [id])
 
+  // Lock background scroll while modal is open
+  useEffect(() => {
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [])
+
+  // Close on Escape key
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') navigate(-1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [navigate])
+
   const posterUrl = movie?.poster_path ? getPosterUrl(movie.poster_path, 'w500') : ''
+  const bgUrl = movie?.poster_path ? getPosterUrl(movie.poster_path, 'w1280') : ''
 
   return (
-    <main className="movie-details">
-      <div className="movie-details__topbar">
-        <button className="movie-details__back" type="button" onClick={() => navigate(-1)}>
-          ← Back
+    <div className="movie-modal-overlay" onClick={() => navigate(-1)}>
+      <div className="movie-modal" onClick={(e) => e.stopPropagation()}>
+        {bgUrl && (
+          <div className="movie-modal__bg" style={{ backgroundImage: `url(${bgUrl})` }} />
+        )}
+        <div className="movie-modal__scrim" />
+
+        <button className="movie-modal__close" type="button" onClick={() => navigate(-1)}>
+          ✕
         </button>
-        <Link className="movie-details__home" to="/">
-          Home
-        </Link>
-      </div>
 
-      {isLoading && <p className="movie-details__status">Loading…</p>}
-      {error && <p className="movie-details__error">{error}</p>}
+        <div className="movie-modal__body">
+          {isLoading && <p className="movie-modal__status">Loading…</p>}
+          {error && <p className="movie-modal__error">{error}</p>}
 
-      {!isLoading && !error && movie && (
-        <section className="movie-details__content">
-          {posterUrl && <img className="movie-details__poster" src={posterUrl} alt={movie.title} />}
+          {!isLoading && !error && movie && (
+            <div className="movie-modal__content">
+              {posterUrl && (
+                <img className="movie-modal__poster" src={posterUrl} alt={movie.title} />
+              )}
 
-          <div className="movie-details__meta">
-            <h2 className="movie-details__title">{movie.title}</h2>
-            {movie.tagline && <p className="movie-details__tagline">{movie.tagline}</p>}
+              <div className="movie-modal__meta">
+                <h2 className="movie-modal__title">{movie.title}</h2>
+                {movie.tagline && <p className="movie-modal__tagline">{movie.tagline}</p>}
 
-            <div className="movie-details__facts">
-              <span>
-                <strong>Release:</strong> {movie.release_date || '—'}
-              </span>
-              <span>
-                <strong>Rating:</strong> {movie.vote_average?.toFixed?.(1) ?? movie.vote_average ?? '—'}
-              </span>
-              <span>
-                <strong>Runtime:</strong> {movie.runtime ? `${movie.runtime} min` : '—'}
-              </span>
-            </div>
-
-            {movie.genres?.length ? (
-              <div className="movie-details__genres">
-                {movie.genres.map((g) => (
-                  <span key={g.id} className="movie-details__genre">
-                    {g.name}
+                <div className="movie-modal__facts">
+                  <span>
+                    <strong>Release:</strong> {movie.release_date || '—'}
                   </span>
-                ))}
-              </div>
-            ) : null}
+                  <span>
+                    <strong>Rating:</strong> {movie.vote_average?.toFixed?.(1) ?? movie.vote_average ?? '—'}
+                  </span>
+                  <span>
+                    <strong>Runtime:</strong> {movie.runtime ? `${movie.runtime} min` : '—'}
+                  </span>
+                </div>
 
-            {movie.overview && <p className="movie-details__overview">{movie.overview}</p>}
-          </div>
-        </section>
-      )}
-    </main>
+                {movie.genres?.length ? (
+                  <div className="movie-modal__genres">
+                    {movie.genres.map((g) => (
+                      <span key={g.id} className="movie-modal__genre">
+                        {g.name}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+
+                {movie.overview && <p className="movie-modal__overview">{movie.overview}</p>}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
   )
 }
-
-
