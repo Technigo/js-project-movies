@@ -1,5 +1,19 @@
-export const App = () => {
+import './App.css';
+import Navbar from './components/Navbar/Navbar'
+import { Route, Routes } from 'react-router-dom'
+import Home from './pages/Home'
+import MovieDetails from './pages/MovieDetails'
+
+const App = () => {
   return (
-    <h1>Movies</h1>
+    <div className='app'>
+      <Navbar />
+      <Home />
+      <Routes>
+        <Route path="/movie/:id" element={<MovieDetails />} />
+      </Routes>
+    </div>
   )
 }
+
+export default App;
