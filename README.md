@@ -60,7 +60,7 @@
 ## 📁 Project Structure
 
 ```
-js-project-movies/
+technigo-use-popcorn/
 └── src/
     ├── pages/           # Home, movie details and layout
     ├── components/      # Header, footer, loader, movie card
@@ -76,8 +76,8 @@ js-project-movies/
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/KausarShangareeva/js-project-movies.git
-cd js-project-movies
+git clone https://github.com/KausarShangareeva/technigo-use-popcorn.git
+cd technigo-use-popcorn
 ```
 
 **2. Install dependencies**
